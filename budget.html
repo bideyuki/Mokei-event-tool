@@ -154,6 +154,44 @@
   .suggest .note{font-size:12px;color:var(--ink-soft)}
   .suggest.ok{border-color:var(--profit)} .suggest.ok .big b{color:var(--profit)}
 
+  /* 協賛（複数入力） */
+  .sp-list{padding:4px 0 2px 28px}
+  .sp-row{display:flex;align-items:center;gap:6px;padding:5px 0}
+  .sp-row input{font-size:14px;padding:7px 9px;border:1px solid var(--line-strong);border-radius:7px;background:#fff}
+  .sp-row input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .sp-row .sp-name{flex:1;min-width:0;font-family:var(--font-body)}
+  .sp-row .sp-amt{width:110px;font-family:var(--font-num);text-align:right}
+  .sp-row .unit{font-size:12px;color:var(--ink-soft);width:22px}
+  .sp-del{background:none;border:1px solid var(--line);border-radius:7px;padding:6px 7px;cursor:pointer;
+    color:var(--ink-soft);line-height:1;font-size:15px}
+  .sp-del:hover{color:var(--loss);border-color:var(--loss)}
+  .sp-empty{font-size:12px;color:var(--ink-soft);padding:4px 0}
+  .field.sp-head{border-bottom:none;padding-bottom:2px}
+  .sp-total{font-family:var(--font-num);font-size:14px;font-weight:700;color:var(--income);white-space:nowrap}
+  .sp-foot{padding:0 0 8px 28px;border-bottom:1px solid var(--line)}
+  @media(max-width:560px){
+    .sp-list,.sp-foot{padding-left:0}
+    .sp-row{flex-wrap:wrap}
+    .sp-row .sp-name{flex:1 1 100%}
+    .sp-row .sp-amt{flex:1 1 auto;width:auto}
+  }
+  /* ボタン・保存 */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-body);font-size:13px;
+    padding:9px 14px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+  .btn:hover{background:var(--navy-2)}
+  .btn.ghost{background:#fff;color:var(--navy);border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--navy);background:#f4f7fa}
+  .btn.danger{background:#fff;color:var(--loss);border-color:var(--line-strong)}
+  .btn.danger:hover{border-color:var(--loss)}
+  .hint{font-size:12px;color:var(--ink-soft)}
+  .save-status{font-size:12px;color:var(--ink-soft);margin:10px 0 0}
+  .save-status b{color:var(--profit);font-weight:700}
+  details.txt-io{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+  details.txt-io summary{font-size:12px;color:var(--income);cursor:pointer}
+  details.txt-io textarea{width:100%;min-height:110px;margin:8px 0;font-family:var(--font-num);font-size:12px;
+    padding:8px;border:1px solid var(--line-strong);border-radius:7px;box-sizing:border-box}
+
   footer{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--navy-text);
     border-radius:var(--radius);margin-top:34px;padding:20px 22px;text-align:center;font-size:11.5px;line-height:1.8}
   footer .f-copy{margin-top:8px;color:var(--navy-muted)}
@@ -183,9 +221,14 @@
       <span class="in"><input type="text" id="evArea" placeholder="市区町村など" style="width:220px"></span>
     </div>
     <div class="field">
-      <span class="ic"><i data-lucide="store"></i></span>
-      <span class="lb">見積 出展枠数</span>
+      <span class="ic"><i data-lucide="user"></i></span>
+      <span class="lb">見積 個人出展枠数</span>
       <span class="in"><input type="number" id="numExhibitor" min="0"><span class="unit">枠</span></span>
+    </div>
+    <div class="field">
+      <span class="ic"><i data-lucide="users-round"></i></span>
+      <span class="lb">見積 サークル出展枠数<small>サークル・団体単位での出展</small></span>
+      <span class="in"><input type="number" id="numCircle" min="0"><span class="unit">枠</span></span>
     </div>
     <div class="field">
       <span class="ic"><i data-lucide="users"></i></span>
@@ -199,10 +242,16 @@
     <p class="lead">単価を入れると、上の「イベント概要」の人数を使って収入を計算します。</p>
     <div class="sub-h income"><i data-lucide="coins"></i> 参加・入場</div>
     <div class="field">
-      <span class="ic"><i data-lucide="store"></i></span>
-      <span class="lb">出展料（単価）<small>1枠あたり。出展枠数は概要欄の値を使用</small></span>
+      <span class="ic"><i data-lucide="user"></i></span>
+      <span class="lb">個人出展料（単価）<small>1枠あたり。個人出展枠数は概要欄の値を使用</small></span>
       <span class="in"><input type="number" id="feeExhibitor" min="0"><span class="unit">円</span>
         <span class="calc-x" id="exhibitorX">× 0枠</span></span>
+    </div>
+    <div class="field">
+      <span class="ic"><i data-lucide="users-round"></i></span>
+      <span class="lb">サークル出展料（単価）<small>1枠あたり。サークル出展枠数は概要欄の値を使用</small></span>
+      <span class="in"><input type="number" id="feeCircle" min="0"><span class="unit">円</span>
+        <span class="calc-x" id="circleX">× 0枠</span></span>
     </div>
     <div class="field">
       <span class="ic"><i data-lucide="ticket"></i></span>
@@ -210,10 +259,14 @@
       <span class="in"><input type="number" id="feeVisitor" min="0"><span class="unit">円</span>
         <span class="calc-x" id="visitorX">× 0人</span></span>
     </div>
-    <div class="field">
+    <div class="field sp-head">
       <span class="ic"><i data-lucide="handshake"></i></span>
-      <span class="lb">協賛金<small>スポンサー・寄付など</small></span>
-      <span class="in"><input type="number" id="sponsor" min="0"><span class="unit">円</span></span>
+      <span class="lb">協賛金<small>スポンサー・寄付など。協賛先ごとに追加できます</small></span>
+      <span class="in"><span class="sp-total" id="spTotal">合計 ¥0</span></span>
+    </div>
+    <div class="sp-list" id="spList"></div>
+    <div class="sp-foot">
+      <button class="ref-toggle" id="spAdd" type="button"><i data-lucide="plus"></i> 協賛先を追加</button>
     </div>
     <div class="field">
       <span class="ic"><i data-lucide="package"></i></span>
@@ -298,6 +351,26 @@
   </section>
 
   <section class="panel">
+    <h2><i data-lucide="save"></i> 保存・読み込み</h2>
+    <p class="lead">入力内容は、このブラウザに自動で保存されます。別の端末で続きを作る・複数案を比べるときは、ファイルに保存してください。</p>
+    <div class="toolbar">
+      <button class="btn" type="button" id="btnSaveFile"><i data-lucide="save"></i> ファイルに保存</button>
+      <button class="btn ghost" type="button" id="btnLoadFile"><i data-lucide="folder-open"></i> ファイルを読み込む</button>
+      <button class="btn danger" type="button" id="btnReset"><i data-lucide="rotate-ccw"></i> 初期値に戻す</button>
+      <input type="file" id="fileInput" accept=".json,application/json" hidden>
+    </div>
+    <p class="save-status" id="saveStatus"></p>
+    <details class="txt-io">
+      <summary>テキストで保存・読み込み（ファイル保存ができない環境向け）</summary>
+      <textarea id="txtState" spellcheck="false" placeholder="「テキストを表示」で現在の入力内容が出ます。保存したテキストを貼り付けて「読み込む」で復元できます。"></textarea>
+      <div class="toolbar">
+        <button class="btn ghost" type="button" id="btnTxtOut"><i data-lucide="copy"></i> テキストを表示してコピー</button>
+        <button class="btn ghost" type="button" id="btnTxtIn"><i data-lucide="clipboard-paste"></i> 貼り付けた内容を読み込む</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel">
     <h2><i data-lucide="file-down"></i> エクスポート</h2>
     <p class="lead">入力した内容と収支結果を Excel（.xlsx）ファイルに書き出します。会場や協賛の相談資料としてそのまま使えます。</p>
     <div class="toolbar">
@@ -328,6 +401,14 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 <script>
 /* Lucide icons (ISC License) - Copyright (c) Lucide Contributors. https://lucide.dev/license */
 const ICONS={
+  "user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />",
+  "users-round":"<path d=\"M18 21a8 8 0 0 0-16 0\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />",
+  "save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />",
+  "folder-open":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />",
+  "copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />",
+  "trash-2":"<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />",
+  "rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />",
+  "clipboard-paste":"<path d=\"M11 14h10\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v1.344\" /> <path d=\"m17 18 4-4-4-4\" /> <path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113\" /> <rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\" />",
   "arrow-left":"<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />",
   "calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />",
   "wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />",
@@ -369,11 +450,14 @@ function refreshIcons(){document.querySelectorAll('[data-lucide]').forEach(el=>{
 
 /* ===== プリセット初期値 ===== */
 /* 模型イベントの初期値（目安。自由に変更可） */
-const DEFAULTS={feeExhibitor:1000,numExhibitor:50,feeVisitor:0,numVisitor:200,sponsor:0,salesOther:0,
+const DEFAULTS={feeExhibitor:1000,numExhibitor:50,feeCircle:2000,numCircle:0,feeVisitor:0,numVisitor:200,salesOther:0,
   venue:50000,promo:15000,equip:20000,prize:0,perk:0,staff:0,insurance:5000,reserve:20000};
-const IDS=["feeExhibitor","numExhibitor","feeVisitor","numVisitor","sponsor","salesOther",
+const IDS=["feeExhibitor","numExhibitor","feeCircle","numCircle","feeVisitor","numVisitor","salesOther",
   "venue","promo","equip","prize","perk","staff","insurance","reserve"];
 let chosenVar=null;
+/* 協賛（複数）：{name, amount} の配列 */
+let sponsors=[];
+const DEFAULT_SPONSORS=[{name:"",amount:""}];
 
 function val(id){return Math.max(0, parseFloat(document.getElementById(id).value)||0);}
 function yen(n){const neg=n<0;n=Math.round(Math.abs(n));
@@ -383,14 +467,16 @@ function yen(n){const neg=n<0;n=Math.round(Math.abs(n));
 function calc(){
   const feeEx=val("feeExhibitor"),nEx=val("numExhibitor");
   const feeVi=val("feeVisitor"),nVi=val("numVisitor");
-  const sponsor=val("sponsor"),salesOther=val("salesOther");
-  const incExhibitor=feeEx*nEx, incVisitor=feeVi*nVi;
-  const income=incExhibitor+incVisitor+sponsor+salesOther;
+  const sponsorList=sponsors.map(sp=>({name:(sp.name||"").trim(),amount:Math.max(0,parseFloat(sp.amount)||0)}));
+  const sponsor=sponsorList.reduce((a,b)=>a+b.amount,0),salesOther=val("salesOther");
+  const feeCi=val("feeCircle"),nCi=val("numCircle");
+  const incExhibitor=feeEx*nEx, incCircle=feeCi*nCi, incVisitor=feeVi*nVi;
+  const income=incExhibitor+incCircle+incVisitor+sponsor+salesOther;
   const venue=val("venue"),promo=val("promo"),equip=val("equip"),
         prize=val("prize"),perk=val("perk"),
         staff=val("staff"),insurance=val("insurance"),reserve=val("reserve");
   const expense=venue+promo+equip+prize+perk+staff+insurance+reserve;
-  return {feeEx,nEx,feeVi,nVi,sponsor,salesOther,incExhibitor,incVisitor,
+  return {feeEx,nEx,feeCi,nCi,feeVi,nVi,sponsor,sponsorList,salesOther,incExhibitor,incCircle,incVisitor,
     income,venue,promo,equip,prize,perk,staff,insurance,reserve,expense,balance:income-expense};
 }
 
@@ -398,7 +484,10 @@ function render(){
   const d=calc();
   // 収入欄に概要欄の人数を反映表示
   document.getElementById("exhibitorX").textContent=`× ${d.nEx.toLocaleString()}枠`;
+  document.getElementById("circleX").textContent=`× ${d.nCi.toLocaleString()}枠`;
   document.getElementById("visitorX").textContent=`× ${d.nVi.toLocaleString()}人`;
+  const nSp=d.sponsorList.filter(x=>x.amount>0).length;
+  document.getElementById("spTotal").textContent=`合計 ${yen(d.sponsor)}`+(nSp>1?`（${nSp}件）`:"");
   document.getElementById("rIncome").textContent=yen(d.income);
   document.getElementById("rExpense").textContent=yen(d.expense);
   document.getElementById("rBalance").textContent=yen(d.balance);
@@ -417,6 +506,12 @@ function render(){
   }
   renderBars(d);
   renderSuggest(d);
+  scheduleSave();
+}
+let saveTimer=null, booting=true;
+function scheduleSave(){
+  if(booting) return;
+  clearTimeout(saveTimer); saveTimer=setTimeout(autoSave,400);
 }
 
 /* ===== 内訳バー（支出） ===== */
@@ -456,13 +551,19 @@ function renderSuggest(d){
       html=big(`入場料 <b>${yen(need)}</b>`,
         `来場 ${d.nVi.toLocaleString()} 人なら、入場料を ${yen(need)} に上げれば黒字です（現在 ${yen(d.feeVi)}）。`);}
   }else if(chosenVar==="feeExhibitor"){
-    if(d.nEx<=0){html=note("出展枠数が0のため、出展料からは逆算できません。出展枠数を入力してください。");}
-    else{const need=d.feeEx+Math.ceil(deficit/d.nEx);
-      html=big(`出展料 <b>${yen(need)}</b>`,
-        `出展 ${d.nEx.toLocaleString()} 枠なら、出展料を ${yen(need)} に上げれば黒字です（現在 ${yen(d.feeEx)}）。`);}
+    const total=d.nEx+d.nCi;
+    if(total<=0){html=note("出展枠数が0のため、出展料からは逆算できません。概要欄で個人・サークルの出展枠数を入力してください。");}
+    else{
+      const up=Math.ceil(deficit/total);
+      const lines=[];
+      if(d.nEx>0) lines.push(`個人だけ上げる場合：個人出展料 ${yen(d.feeEx+Math.ceil(deficit/d.nEx))}（現在 ${yen(d.feeEx)}・${d.nEx.toLocaleString()}枠）`);
+      if(d.nCi>0) lines.push(`サークルだけ上げる場合：サークル出展料 ${yen(d.feeCi+Math.ceil(deficit/d.nCi))}（現在 ${yen(d.feeCi)}・${d.nCi.toLocaleString()}枠）`);
+      html=big(`出展料を1枠あたり <b>+${yen(up)}</b>`,
+        `個人・サークルの全 ${total.toLocaleString()} 枠を同額ずつ上げれば黒字です。<br>`+lines.join("<br>"));
+    }
   }else if(chosenVar==="sponsor"){
     html=big(`協賛 <b>${yen(deficit)}</b>`,
-      `不足分 ${yen(deficit)} を協賛・寄付で確保できれば黒字です。1社が難しければ複数社での分担も。`);
+      `不足分 ${yen(deficit)} を協賛・寄付で追加確保できれば黒字です（現在の協賛合計 ${yen(d.sponsor)}）。1社が難しければ複数社での分担も。`);
   }else if(chosenVar==="expense"){
     const ratio=(deficit/d.expense*100);
     html=big(`支出を <b>${yen(deficit)}</b> 削減`,
@@ -548,7 +649,167 @@ document.querySelectorAll(".ref-toggle").forEach(btn=>{
 /* ===== 初期値の適用 ===== */
 function applyDefaults(){
   IDS.forEach(id=>document.getElementById(id).value=DEFAULTS[id]);
+  document.getElementById("evName").value="";
+  document.getElementById("evArea").value="";
+  sponsors=DEFAULT_SPONSORS.map(x=>({...x}));
+  chosenVar=null;
+  document.querySelectorAll("#varPicker .varopt").forEach(x=>x.classList.remove("on"));
+  renderSponsors();
   render();
+}
+
+/* ===== 協賛リスト ===== */
+function renderSponsors(){
+  const list=document.getElementById("spList");
+  list.innerHTML="";
+  if(sponsors.length===0){
+    list.innerHTML=`<div class="sp-empty">協賛先はまだありません。「協賛先を追加」から入力できます。</div>`;
+    return;
+  }
+  sponsors.forEach((sp,i)=>{
+    const row=document.createElement("div"); row.className="sp-row"; row.dataset.i=i;
+    const nm=document.createElement("input"); nm.type="text"; nm.className="sp-name";
+    nm.placeholder=`協賛先${i+1}（企業名・個人名など）`; nm.value=sp.name||""; nm.dataset.k="name";
+    const am=document.createElement("input"); am.type="number"; am.min="0"; am.className="sp-amt";
+    am.placeholder="0"; am.value=(sp.amount===""||sp.amount==null)?"":sp.amount; am.dataset.k="amount";
+    const u=document.createElement("span"); u.className="unit"; u.textContent="円";
+    const del=document.createElement("button"); del.type="button"; del.className="sp-del";
+    del.title="この協賛先を削除"; del.setAttribute("aria-label",`協賛先${i+1}を削除`);
+    del.innerHTML=svg("trash-2");
+    row.append(nm,am,u,del); list.appendChild(row);
+  });
+}
+function initSponsorEvents(){
+  const list=document.getElementById("spList");
+  list.addEventListener("input",e=>{
+    const row=e.target.closest(".sp-row"); if(!row) return;
+    const i=+row.dataset.i, k=e.target.dataset.k; if(!k||!sponsors[i]) return;
+    sponsors[i][k]=e.target.value;
+    render();
+  });
+  list.addEventListener("click",e=>{
+    const b=e.target.closest(".sp-del"); if(!b) return;
+    const i=+b.closest(".sp-row").dataset.i;
+    sponsors.splice(i,1); renderSponsors(); render();
+  });
+  document.getElementById("spAdd").onclick=()=>{
+    sponsors.push({name:"",amount:""}); renderSponsors(); render();
+    const names=document.querySelectorAll("#spList .sp-name");
+    if(names.length) names[names.length-1].focus();
+  };
+}
+
+/* ===== 保存・読み込み ===== */
+const STORE_KEY="mokei-budget-simulator:v1";
+const TEXT_IDS=["evName","evArea"];
+function getState(){
+  const values={};
+  IDS.forEach(id=>values[id]=document.getElementById(id).value);
+  const text={};
+  TEXT_IDS.forEach(id=>text[id]=document.getElementById(id).value);
+  return {app:"mokei-budget-simulator",version:1,savedAt:new Date().toISOString(),
+    text,values,sponsors:sponsors.map(x=>({name:x.name||"",amount:x.amount===""?"":(parseFloat(x.amount)||0)})),
+    chosenVar};
+}
+function setState(st){
+  if(!st||typeof st!=="object"||!st.values) throw new Error("形式が違います");
+  IDS.forEach(id=>{
+    const v=st.values[id];
+    document.getElementById(id).value=(v===undefined||v===null)?DEFAULTS[id]:v;
+  });
+  TEXT_IDS.forEach(id=>{document.getElementById(id).value=(st.text&&typeof st.text[id]==="string")?st.text[id]:"";});
+  sponsors=Array.isArray(st.sponsors)
+    ? st.sponsors.map(x=>({name:String((x&&x.name)||""),amount:(x&&x.amount!==undefined&&x.amount!=="")?(parseFloat(x.amount)||0):""}))
+    : DEFAULT_SPONSORS.map(x=>({...x}));
+  chosenVar=["visitor","feeVisitor","feeExhibitor","sponsor","expense"].includes(st.chosenVar)?st.chosenVar:null;
+  document.querySelectorAll("#varPicker .varopt").forEach(x=>x.classList.toggle("on",x.dataset.v===chosenVar));
+  renderSponsors();
+  render();
+}
+function fmtTime(iso){
+  try{const d=new Date(iso);return d.toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});}
+  catch(e){return "";}
+}
+function setStatus(html){document.getElementById("saveStatus").innerHTML=html;}
+let storageOK=true;
+function autoSave(){
+  if(!storageOK) return;
+  try{
+    const st=getState();
+    localStorage.setItem(STORE_KEY,JSON.stringify(st));
+    setStatus(`<b>自動保存済み</b>（${fmtTime(st.savedAt)}）・このブラウザに保存されています`);
+  }catch(e){
+    storageOK=false;
+    setStatus("この環境ではブラウザへの自動保存が使えません。ファイルまたはテキストで保存してください。");
+  }
+}
+function restoreAuto(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    if(!raw) return false;
+    const st=JSON.parse(raw);
+    setState(st);
+    setStatus(`前回の入力を復元しました（${fmtTime(st.savedAt)} 保存）`);
+    return true;
+  }catch(e){ storageOK=false; return false; }
+}
+function saveFile(){
+  const st=getState();
+  const name=(st.text.evName||"").trim()||"模型イベント";
+  const now=new Date();
+  const ymd=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}`;
+  const fname=`収支データ_${name.replace(/[\\/:*?"<>|]/g,"_")}_${ymd}.json`;
+  try{
+    const blob=new Blob([JSON.stringify(st,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download=fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    setStatus(`ファイルに保存しました：${fname}`);
+  }catch(e){
+    setStatus("ファイル保存ができませんでした。下の「テキストで保存・読み込み」をお使いください。");
+  }
+}
+function loadFromText(txt,label){
+  try{
+    const st=JSON.parse(txt);
+    if(st.app&&st.app!=="mokei-budget-simulator") throw new Error("別ツールのデータです");
+    setState(st);
+    autoSave();
+    setStatus(`${label}から読み込みました（${fmtTime(st.savedAt)} 保存のデータ）`);
+    return true;
+  }catch(e){
+    setStatus(`読み込めませんでした：収支シミュレーターで保存したデータか確認してください。`);
+    return false;
+  }
+}
+function initSaveEvents(){
+  document.getElementById("btnSaveFile").onclick=saveFile;
+  const fi=document.getElementById("fileInput");
+  document.getElementById("btnLoadFile").onclick=()=>fi.click();
+  fi.onchange=()=>{
+    const file=fi.files&&fi.files[0]; if(!file) return;
+    const r=new FileReader();
+    r.onload=()=>{loadFromText(String(r.result),"ファイル"); fi.value="";};
+    r.readAsText(file,"utf-8");
+  };
+  document.getElementById("btnReset").onclick=()=>{
+    if(!confirm("入力内容を初期値に戻します。よろしいですか？（保存したファイルは残ります）")) return;
+    applyDefaults(); autoSave();
+    setStatus("初期値に戻しました。");
+  };
+  document.getElementById("btnTxtOut").onclick=async()=>{
+    const ta=document.getElementById("txtState");
+    ta.value=JSON.stringify(getState());
+    ta.select();
+    try{ await navigator.clipboard.writeText(ta.value); setStatus("テキストをコピーしました。メモ帳などに貼り付けて保管してください。"); }
+    catch(e){ try{document.execCommand("copy");}catch(_){} setStatus("テキストを表示しました。全選択してコピーしてください。"); }
+  };
+  document.getElementById("btnTxtIn").onclick=()=>{
+    const t=document.getElementById("txtState").value.trim();
+    if(!t){setStatus("貼り付け欄が空です。");return;}
+    loadFromText(t,"テキスト");
+  };
 }
 
 /* ===== 会場検索（開催地域＋会場キーワードでGoogle検索） ===== */
@@ -575,14 +836,21 @@ function exportXlsx(){
     rows.push(["■ イベント概要"]);
     rows.push(["イベント名", name]);
     rows.push(["開催地域", area]);
-    rows.push(["見積 出展枠数", d.nEx, "枠"]);
+    rows.push(["見積 個人出展枠数", d.nEx, "枠"]);
+    rows.push(["見積 サークル出展枠数", d.nCi, "枠"]);
     rows.push(["見積 入場者数", d.nVi, "人"]);
     rows.push([]);
     rows.push(["■ 収入"]);
     rows.push(["項目","金額(円)","内訳"]);
-    rows.push(["出展料", yenN(d.incExhibitor), `${yenN(d.feeEx)}円 × ${d.nEx}枠`]);
+    rows.push(["個人出展料", yenN(d.incExhibitor), `${yenN(d.feeEx)}円 × ${d.nEx}枠`]);
+    rows.push(["サークル出展料", yenN(d.incCircle), `${yenN(d.feeCi)}円 × ${d.nCi}枠`]);
     rows.push(["入場料", yenN(d.incVisitor), `${yenN(d.feeVi)}円 × ${d.nVi}人`]);
-    rows.push(["協賛金", yenN(d.sponsor), ""]);
+    const spRows=d.sponsorList.filter(x=>x.amount>0||x.name);
+    if(spRows.length===0){ rows.push(["協賛金", 0, ""]); }
+    else{
+      spRows.forEach((x,i)=>rows.push([`協賛金：${x.name||("協賛先"+(i+1))}`, yenN(x.amount), ""]));
+      if(spRows.length>1) rows.push(["協賛金 小計", yenN(d.sponsor), `${spRows.length}件`]);
+    }
     rows.push(["物販・飲食など", yenN(d.salesOther), ""]);
     rows.push(["収入 合計", yenN(d.income), ""]);
     rows.push([]);
@@ -621,6 +889,9 @@ function exportXlsx(){
 
 /* ===== 初期化 ===== */
 IDS.forEach(id=>document.getElementById(id).addEventListener("input",render));
+TEXT_IDS.forEach(id=>document.getElementById(id).addEventListener("input",scheduleSave));
+initSponsorEvents();
+initSaveEvents();
 document.getElementById("venueSearchBtn").onclick=venueSearch;
 document.querySelectorAll("#varPicker .varopt").forEach(el=>{
   el.onclick=()=>{
@@ -631,8 +902,9 @@ document.querySelectorAll("#varPicker .varopt").forEach(el=>{
   };
 });
 
-/* 起動：模型イベントの初期値で開始 */
-applyDefaults();
+/* 起動：前回の自動保存があれば復元、なければ模型イベントの初期値で開始 */
+if(!restoreAuto()) applyDefaults();
+booting=false;
 refreshIcons();
 </script>
 </body>
