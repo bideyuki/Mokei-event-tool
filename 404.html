@@ -1,32 +1,79 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>404 - ページが見つかりません</title>
-    <style>
-        body {
-            font-family: sans-serif;
-            text-align: center;
-            padding-top: 100px;
-            background: #f5f5f5;
-        }
-        h1 {
-            font-size: 4em;
-            color: #e74c3c;
-        }
-        a {
-            color: #3498db;
-            text-decoration: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ページが見つかりません｜模型イベント運営ツールキット</title>
+<style>
+  /* FONTS:START（tools/embed_fonts.py が書き換える） */
+  /* 源暎きわみゴ（SIL OFL 1.1）ロゴの文字だけを切り出し */
+  @font-face{font-family:"GenEiLogo";src:url("data:font/woff2;base64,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") format("woff2");font-weight:900}
+  /* FONTS:END */
+  /* ===== 共通：配色「水運と石のまち」（全ページ同一。変えるときは全ファイルそろえる） ===== */
+  :root{
+    --kawa:#0E2841;      /* 川紺 ベース・選択中 */
+    --ishi:#323D4E;      /* 石鼠 副ベース */
+    --shu:#C8472E;       /* 朱 見出しの縦罫・主ボタン */
+    --kin:#E8B44A;       /* 葵金（暗地のみ） */
+    --kin-w:#8F6512;     /* 葵金 白地用 */
+    --asagi:#2E8C9E;     /* 浅葱（暗地のみ） */
+    --asagi-w:#276F7D;   /* 浅葱 白地用・リンク */
+    --paper:#F2F5F8; --card:#ffffff;
+    --ink:#12212F; --ink-soft:#4A5868;
+    --line:#D3DAE2; --line-strong:#8794A3;
+    --f-logo:"GenEiKiwami","GenEiLogo","Hiragino Kaku Gothic StdN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;
+    --f-disp:"GenEiKiwami","Hiragino Kaku Gothic StdN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;
+    --f-body:"GenEiMGo","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--f-body);color:var(--ink);background:var(--paper);line-height:1.8;font-size:16px}
+  a{color:var(--asagi-w);text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+  [data-lucide],svg.lucide{width:1em;height:1em;vertical-align:-.14em}
+
+  /* ヘッダー・ページ見出し・フッター（画面幅いっぱい） */
+  .site-head{position:sticky;top:0;z-index:10;background:var(--kawa);color:#fff}
+  .site-head .in{max-width:var(--w,880px);margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-family:var(--f-logo);font-weight:900;font-size:16px;letter-spacing:.03em;color:#fff;text-decoration:none;white-space:nowrap}
+  .logo span{color:var(--kin)}
+  .site-head .back{color:#fff;font-size:14px;text-decoration:none;white-space:nowrap;padding:6px 0;opacity:.9}
+  .site-head .back:hover{text-decoration:underline;opacity:1}
+  .page-title{background:var(--kawa);color:#fff}
+  .page-title .in{max-width:var(--w,880px);margin:0 auto;padding:36px 20px 40px}
+  .page-title .stage{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--kin)}
+  .page-title h1{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(20px,5.6vw,40px);line-height:1.3;word-break:auto-phrase}
+  .page-title .about{margin:14px 0 0;padding-left:14px;border-left:4px solid var(--shu);font-size:15px;line-height:1.7;max-width:40em;word-break:auto-phrase}
+  .site-foot{background:var(--kawa);color:#fff;margin-top:64px}
+  .site-foot .in{max-width:var(--w,880px);margin:0 auto;padding:32px 20px}
+  .site-foot .colors{display:flex;height:8px;max-width:220px;margin:0 0 16px}
+  .site-foot .colors i{flex:1}
+  .site-foot p{margin:0 0 6px;font-size:13px}
+  .site-foot small{display:block;font-size:12px;opacity:.75}
+  .site-head,.page-title,.site-foot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{min-height:100vh;display:flex;flex-direction:column}
+  .page-title{flex:1}
+  .page-title a{display:inline-block;margin-top:28px;background:var(--shu);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:3px;line-height:1.4}
+  .page-title a:hover{background:#B23D26}
+  .site-foot{margin-top:0}
+</style>
 </head>
 <body>
-    <h1>404</h1>
-    <p>お探しのページは見つかりませんでした。</p>
-    <p>
-        /Mokei-event-tool/
-            トップページへ戻る
-        </a>
-    </p>
+<header class="site-head"><div class="in"><a class="logo" href="/Mokei-event-tool/">模型イベント運営<span>ツールキット</span></a></div></header>
+<main class="page-title">
+  <div class="in">
+    <p class="stage">404</p>
+    <h1>ページが見つかりません</h1>
+    <p class="about">お探しのページは見つかりませんでした。</p>
+    <a href="/Mokei-event-tool/">トップページへ戻る</a>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <div class="colors" aria-hidden="true"><i style="background:#0E2841;outline:1px solid #323D4E"></i><i style="background:#323D4E"></i><i style="background:#C8472E"></i><i style="background:#E8B44A"></i><i style="background:#2E8C9E"></i></div>
+    <p>模型イベント運営ツールキット</p>
+    <small>© 2026 bideyuki All Rights Reserved.</small>
+  </div>
+</footer>
 </body>
 </html>

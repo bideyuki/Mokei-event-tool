@@ -11,91 +11,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模型展示会コンセプト設計ツール</title>
 <style>
-  /* ===== デザイントークン =====
-     ブリーフ：模型展示会の主催者が「企画意図を構造化して、設計の合致をチェックする」ツール。
-     方向性：作業台 × ブループリント。模型の設計図・方眼・製図のニュアンスを下敷きにし、
-     温かみのある紙色ではなく「製図台のグレーブルー」を基調に、朱色を1点アクセントに使う。 */
+  /* FONTS:START（tools/embed_fonts.py が書き換える） */
+  /* 源暎きわみゴ（SIL OFL 1.1）ロゴの文字だけを切り出し */
+  @font-face{font-family:"GenEiLogo";src:url("data:font/woff2;base64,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") format("woff2");font-weight:900}
+  /* FONTS:END */
+  /* ===== 共通：配色「水運と石のまち」（全ページ同一。変えるときは全ファイルそろえる） ===== */
   :root{
-    --ink:#1d2530;          /* 主テキスト：濃紺グレー */
-    --ink-soft:#5a6675;     /* 補助テキスト */
-    --line:#c9d2dc;         /* 罫線・方眼 */
-    --line-strong:#9aa7b5;
-    --paper:#eef2f6;        /* 背景：製図台のグレーブルー */
-    --card:#ffffff;
-    --accent:#c8472e;       /* 朱色アクセント（1点のみ） */
-    --accent-soft:#f6e3de;
-    --navy:#0e2841; --navy-2:#323d4e; --navy-text:#c9d6e4; --navy-muted:#8fa2b8;
-    --must:#c8472e;
-    --should:#2f6f8f;
-    --could:#7a8794;
-    --mustnot:#8a8f96;
-    --ok:#2e7d57;
-    --warn:#b8862b;
-    --radius:10px;
-    --shadow:0 1px 2px rgba(29,37,48,.06), 0 6px 20px rgba(29,37,48,.06);
-    --font-disp:"Hiragino Mincho ProN","Yu Mincho",serif;
-    --font-body:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    --kawa:#0E2841;      /* 川紺 ベース・選択中 */
+    --ishi:#323D4E;      /* 石鼠 副ベース */
+    --shu:#C8472E;       /* 朱 見出しの縦罫・主ボタン */
+    --kin:#E8B44A;       /* 葵金（暗地のみ） */
+    --kin-w:#8F6512;     /* 葵金 白地用 */
+    --asagi:#2E8C9E;     /* 浅葱（暗地のみ） */
+    --asagi-w:#276F7D;   /* 浅葱 白地用・リンク */
+    --paper:#F2F5F8; --card:#ffffff;
+    --ink:#12212F; --ink-soft:#4A5868;
+    --line:#D3DAE2; --line-strong:#8794A3;
+    --f-logo:"GenEiKiwami","GenEiLogo","Hiragino Kaku Gothic StdN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;
+    --f-disp:"GenEiKiwami","Hiragino Kaku Gothic StdN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;
+    --f-body:"GenEiMGo","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
-  /* Lucideアイコン共通：line-height内で文字とベースラインを揃える */
-  [data-lucide]{width:1em;height:1em;vertical-align:-.14em;stroke-width:2}
-  svg.lucide{width:1em;height:1em;vertical-align:-.14em}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;font-family:var(--font-body);color:var(--ink);
-    background:var(--paper);
-    line-height:1.7;font-size:15px;
+  html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--f-body);color:var(--ink);background:var(--paper);line-height:1.8;font-size:16px}
+  a{color:var(--asagi-w);text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+  [data-lucide],svg.lucide{width:1em;height:1em;vertical-align:-.14em}
+
+  /* ヘッダー・ページ見出し・フッター（画面幅いっぱい） */
+  .site-head{position:sticky;top:0;z-index:10;background:var(--kawa);color:#fff}
+  .site-head .in{max-width:var(--w,880px);margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-family:var(--f-logo);font-weight:900;font-size:16px;letter-spacing:.03em;color:#fff;text-decoration:none;white-space:nowrap}
+  .logo span{color:var(--kin)}
+  .site-head .back{color:#fff;font-size:14px;text-decoration:none;white-space:nowrap;padding:6px 0;opacity:.9}
+  .site-head .back:hover{text-decoration:underline;opacity:1}
+  .page-title{background:var(--kawa);color:#fff}
+  .page-title .in{max-width:var(--w,880px);margin:0 auto;padding:36px 20px 40px}
+  .page-title .stage{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--kin)}
+  .page-title h1{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(20px,5.6vw,40px);line-height:1.3;word-break:auto-phrase}
+  .page-title .about{margin:14px 0 0;padding-left:14px;border-left:4px solid var(--shu);font-size:15px;line-height:1.7;max-width:40em;word-break:auto-phrase}
+  .site-foot{background:var(--kawa);color:#fff;margin-top:64px}
+  .site-foot .in{max-width:var(--w,880px);margin:0 auto;padding:32px 20px}
+  .site-foot .colors{display:flex;height:8px;max-width:220px;margin:0 0 16px}
+  .site-foot .colors i{flex:1}
+  .site-foot p{margin:0 0 6px;font-size:13px}
+  .site-foot small{display:block;font-size:12px;opacity:.75}
+  .site-head,.page-title,.site-foot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* ===== 共通：ツール画面 ===== */
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  @media screen{body{min-height:100vh;display:flex;flex-direction:column}.wrap{width:100%;flex:1 0 auto}}
+  .toc{padding:24px 0 0}
+  .toc ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;counter-reset:t}
+  .toc li{counter-increment:t}
+  .toc a{display:block;background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 12px;font-size:14px;color:var(--kawa);text-decoration:none}
+  .toc a::before{content:counter(t) ". ";color:var(--shu);font-weight:700}
+  .toc a:hover{border-color:var(--kawa)}
+  /* 見出し（紺文字＋朱の左縦罫）は地の上、入力は白い面にまとめる */
+  .panel{padding:36px 0 0}
+  .panel h2,.preview-h{font-family:var(--f-disp);font-weight:900;font-size:clamp(20px,3vw,25px);line-height:1.4;color:var(--kawa);
+    margin:0 0 12px;padding-left:14px;border-left:5px solid var(--shu)}
+  .panel .lead{color:var(--ink-soft);font-size:15px;line-height:1.75;margin:0 0 14px;max-width:46em;word-break:auto-phrase}
+  .face{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px}
+  .preview-h{margin:40px 0 6px}
+  .preview-n{color:var(--ink-soft);font-size:14px;margin:0 0 14px}
+  .hint{font-size:13px;color:var(--ink-soft)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+  /* ボタン（主＝朱地に白文字／副＝紺枠） */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.4;
+    padding:11px 20px;border-radius:3px;border:2px solid var(--shu);background:var(--shu);color:#fff;cursor:pointer}
+  .btn:hover{background:#B23D26;border-color:#B23D26}
+  .btn.ghost{background:transparent;color:var(--kawa);border-color:var(--kawa)}
+  .btn.ghost:hover{background:var(--kawa);color:#fff}
+  .btn:disabled{background:var(--line);border-color:var(--line);color:var(--ink-soft);cursor:not-allowed}
+
+  /* 選択肢（選択中＝川紺の面） */
+  .chips,.picker,.palettes,.var-picker{display:flex;flex-wrap:wrap;gap:8px}
+  .chip,.pick,.pal,.varopt,.sizeopt,.modeopt{border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:3px;
+    font-family:var(--f-body);font-size:15px;line-height:1.5;cursor:pointer;user-select:none}
+  .chip,.pick,.pal,.varopt{display:inline-flex;align-items:center;gap:8px;padding:9px 14px}
+  .chip svg,.pick svg,.varopt svg{color:var(--ink-soft);flex:0 0 auto}
+  .chip:hover,.pick:hover,.pal:hover,.varopt:hover,.sizeopt:hover,.modeopt:hover{border-color:var(--kawa);background:var(--paper)}
+  .chip.on,.pick.on,.pal.on,.varopt.on,.sizeopt.on,.modeopt.on{background:var(--kawa);border-color:var(--kawa);color:#fff}
+  .chip.on svg,.pick.on svg,.varopt.on svg{color:#fff}
+  .sizes,.modes{display:flex;gap:8px;flex-wrap:wrap}
+  .sizeopt,.modeopt{flex:1;min-width:150px;padding:12px 14px;text-align:center}
+  .sizeopt b,.modeopt b{display:block;font-size:17px}
+  .sizeopt span,.modeopt span{font-size:13px;opacity:.85}
+
+  /* 入力欄（16px未満だとiPhoneで画面が拡大されるため16px） */
+  .wrap input[type=text],.wrap input[type=number],.wrap input[type=date],.wrap input[type=time],.wrap textarea{
+    font-family:var(--f-body);font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:3px;padding:9px 11px}
+  .wrap input[type=number]{font-variant-numeric:tabular-nums}
+  .wrap input:focus,.wrap textarea:focus{outline:3px solid var(--kin);outline-offset:0;border-color:var(--kawa)}
+  .wrap input::placeholder,.wrap textarea::placeholder{color:#6B7886}
+  @media(max-width:560px){
+    .page-title .in{padding:24px 16px 28px}
+    .site-head .in{padding:8px 16px}
+    .logo{font-size:14px}
+    .site-head .back{font-size:13px}
+    .wrap{padding:0 16px}
+    .face{padding:16px 14px}
+    .site-foot .in{padding:28px 16px}
   }
-  .wrap{max-width:780px;margin:0 auto;padding:24px 18px 80px}
-  /* 紺バンドヘッダー（ポータルと統一） */
-  header.top{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
-    color:#fff;margin:0 0 22px;padding:22px 22px 20px;border-radius:var(--radius);
-    box-shadow:var(--shadow)}
-  .eyebrow{font-size:11px;letter-spacing:.34em;text-indent:.34em;color:var(--navy-text);font-weight:700}
-  h1{font-family:var(--font-body);font-weight:900;font-size:23px;margin:8px 0 0;
-    letter-spacing:.04em;color:#fff;line-height:1.3}
-  .top-rule{width:52px;height:2px;background:var(--accent);margin:14px 0 12px}
-  .sub{color:var(--navy-text);font-size:13px;margin:0;line-height:1.7}
-  .back-link{display:inline-flex;align-items:center;gap:6px;margin:16px 0 0;padding:7px 14px;
-    font-size:12.5px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.28);
-    border-radius:8px;background:rgba(255,255,255,.06);transition:all .12s}
-  .back-link:hover{border-color:var(--accent);background:rgba(200,71,46,.18)}
-  .back-link [data-lucide],.back-link svg{font-size:15px}
+  @media print{.site-head,.page-title,.toc,.site-foot,.preview-n{display:none !important}}
 
+  /* ===== このツール固有 ===== */
+  :root{--must:var(--shu);--should:var(--asagi-w);--could:var(--ink-soft);--mustnot:var(--ishi);--ok:var(--asagi-w);--warn:var(--kin-w)}
   /* ステップ進行 */
-  .steps{display:flex;gap:6px;margin:18px 0 22px;flex-wrap:wrap}
-  .steps .s{flex:1;min-width:110px;font-size:11px;color:var(--ink-soft);
-    border-top:3px solid var(--line);padding:6px 2px 0;letter-spacing:.02em}
-  .steps .s.active{color:var(--ink);border-top-color:var(--accent);font-weight:700}
-  .steps .s.done{border-top-color:var(--should)}
-  .steps .s .n{font-size:15px;margin-right:5px;color:var(--line-strong)}
-  .steps .s.active .n{color:var(--accent)}
-  .steps .s.done .n{color:var(--should)}
-
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:22px 20px;margin-bottom:18px}
-  .panel h2{font-family:var(--font-disp);font-size:19px;margin:0 0 4px}
-  .panel .lead{color:var(--ink-soft);font-size:13px;margin:0 0 18px}
   .hidden{display:none}
 
   label.q{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
   label.q .hint{display:block;font-weight:400;color:var(--ink-soft);font-size:12px;margin-top:2px}
 
-  /* チップ */
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1px solid var(--line-strong);background:#fff;color:var(--ink);
-    border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;user-select:none;
-    transition:all .12s;display:inline-flex;align-items:center;gap:6px}
-  .chip:hover{border-color:var(--accent)}
-  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-
   /* スライダー */
   .slider-row{margin:16px 0}
   .slider-row .topline{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
   .slider-row .topline b{font-size:14px}
-  .slider-row .topline .val{font-family:var(--font-disp);color:var(--accent);font-size:15px}
+  .slider-row .topline .val{font-family:var(--f-disp);color:var(--shu);font-size:15px}
   .slider-row .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);margin-top:2px}
-  input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 0}
+  input[type=range]{width:100%;accent-color:var(--shu);margin:6px 0 0}
 
   /* 2D配置マップ */
   .map-wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
@@ -104,7 +140,7 @@
       linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 20px,
       linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20px 100%,
       #fff;
-    border-radius:8px;touch-action:none;flex:0 0 auto}
+    border-radius:4px;touch-action:none;flex:0 0 auto}
   .map .axisx,.map .axisy{position:absolute;background:var(--line-strong)}
   .map .axisx{left:0;right:0;top:50%;height:1px}
   .map .axisy{top:0;bottom:0;left:50%;width:1px}
@@ -114,33 +150,18 @@
   .map .lbl.l{left:4px;top:50%;transform:translateY(-50%)}
   .map .lbl.r{right:4px;top:50%;transform:translateY(-50%)}
   .map .dot{position:absolute;width:22px;height:22px;border-radius:50%;
-    background:var(--accent);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);
+    background:var(--shu);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);
     transform:translate(-50%,-50%);cursor:grab}
   .map .dot:active{cursor:grabbing}
   .map-read{font-size:12px;color:var(--ink-soft);flex:1;min-width:180px}
   .map-read b{color:var(--ink)}
-
-  /* ボタン */
   .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
-  button.btn{font-family:var(--font-body);font-size:14px;font-weight:700;
-    border-radius:8px;padding:11px 20px;cursor:pointer;border:1px solid var(--ink);
-    background:var(--ink);color:#fff;transition:opacity .12s;
-    display:inline-flex;align-items:center;gap:7px}
-  button.btn:hover{opacity:.88}
-  button.btn.ghost{background:#fff;color:var(--ink)}
-  button.btn.accent{background:var(--accent);border-color:var(--accent)}
-  button.btn:disabled{opacity:.4;cursor:not-allowed}
-
-  /* テキスト入力 */
-  input[type=text]{width:100%;font-family:var(--font-body);font-size:14px;
-    padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;margin-top:6px}
-  input[type=text]:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 
   /* 結果 */
   .result-block{margin:0 0 22px}
-  .result-block h3{font-family:var(--font-disp);font-size:16px;margin:0 0 10px;
+  .result-block h3{font-family:var(--f-disp);font-size:16px;margin:0 0 10px;
     padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .result-block h3 [data-lucide],.result-block h3 svg{color:var(--accent)}
+  .result-block h3 [data-lucide],.result-block h3 svg{color:var(--shu)}
   .tips-h [data-lucide],.tips-h svg{color:var(--warn)}
   .req{border-left:4px solid var(--line-strong);padding:8px 12px;margin:8px 0;background:#fafbfc;font-size:14px}
   .req .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;
@@ -154,47 +175,82 @@
   .tips ul{margin:0;padding-left:18px}
   .tips li{font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:1px 0}
 
-  .check{padding:9px 12px;margin:7px 0;border-radius:8px;font-size:13px;display:flex;gap:8px}
+  .check{padding:9px 12px;margin:7px 0;border-radius:4px;font-size:13px;display:flex;gap:8px}
   .check .ico{flex:0 0 auto;font-weight:700}
   .check.ok{background:#eaf5ef;color:#1f5e42}
   .check.ok .ico{color:var(--ok)}
   .check.warn{background:#fbf3e2;color:#7a5a16}
   .check.warn .ico{color:var(--warn)}
 
-  .concept{background:var(--accent-soft);border:1px solid #e7c4bb;border-radius:8px;
+  .concept{background:var(--paper);border:1px solid #e7c4bb;border-radius:4px;
     padding:16px 16px;font-size:15px;line-height:1.9}
 
   .note{font-size:12px;color:var(--ink-soft);background:#f3f6f8;border:1px dashed var(--line-strong);
-    border-radius:8px;padding:10px 12px;margin:10px 0}
+    border-radius:4px;padding:10px 12px;margin:10px 0}
 
   /* コピー欄 */
   textarea{width:100%;min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospace;
-    font-size:12px;padding:12px;border:1px solid var(--line-strong);border-radius:8px;resize:vertical}
+    font-size:12px;padding:12px;border:1px solid var(--line-strong);border-radius:4px;resize:vertical}
   .copy-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
-    background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;
+    background:var(--ink);color:#fff;padding:10px 18px;border-radius:4px;font-size:13px;
     opacity:0;transition:all .25s;pointer-events:none;z-index:50}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-  footer{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--navy-text);
-    border-radius:var(--radius);margin-top:34px;padding:20px 22px;text-align:center;font-size:11.5px;line-height:1.8}
-  footer .f-copy{margin-top:8px;color:var(--navy-muted)}
   @media(max-width:520px){
     .wrap{padding:16px 12px 70px}
     h1{font-size:22px}
     .map{width:240px;height:240px}
   }
+  /* 進行表示：目次と同じ札。現在地＝川紺、済み＝浅葱の下線 */
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:24px 0 0}
+  .steps .s{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 12px;font-size:14px;color:var(--ink-soft)}
+  .steps .s .n{display:inline-flex;color:var(--line-strong)}
+  .steps .s.active{background:var(--kawa);border-color:var(--kawa);color:#fff;font-weight:700}
+  .steps .s.active .n{color:var(--kin)}
+  .steps .s.done{color:var(--kawa);border-bottom:2px solid var(--asagi-w)}
+  .steps .s.done .n{color:var(--asagi-w)}
+  .nav{margin-top:16px}
+  .wrap input[type=text]{width:100%}
+  .slider-row{padding:4px 0 14px;border-bottom:1px solid var(--line)}
+  .slider-row:last-child{border-bottom:0;padding-bottom:0}
+  .slider-row .topline .val{font-size:16px}
+  .slider-row .ends{font-size:12px}
+  .map .lbl{font-size:12px;line-height:1.4;background:#fff;padding:0 3px;white-space:nowrap}
+  .map-read{font-size:14px}
+  label.q{font-size:16px;color:var(--kawa)}
+  label.q .hint{font-size:14px}
+  .face > label.q:first-child{margin-top:0}
+  .result-block:last-child{margin-bottom:0}
+  .result-block h3{font-size:18px;color:var(--kawa)}
+  .concept{border:0;border-left:4px solid var(--shu);border-radius:0;line-height:1.9}
+  .req{border:1px solid var(--line);border-left-width:4px;background:#fff;font-size:15px}
+  .req.must,.req.should,.req.could,.req.mustnot{border-color:var(--line)}
+  .req.must{border-left-color:var(--must)} .req.should{border-left-color:var(--should)} .req.could{border-left-color:var(--could)} .req.mustnot{border-left-color:var(--mustnot)}
+  .req .tag{font-size:11px;border-radius:2px}
+  .tips-h{font-size:13px} .tips li{font-size:14px}
+  .check{font-size:14px;border-radius:0;border-left:4px solid}
+  .check.ok{background:#EAF3F5;color:var(--asagi-w)} .check.warn{background:#FBF3E0;color:#6E4D0C}
+  .toast{border-radius:4px}
+  @media(max-width:560px){.steps{gap:6px}.steps .s{padding:5px 9px;font-size:13px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="eyebrow">EXHIBITION CONCEPT BUILDER</div>
+<header class="site-head">
+  <div class="in">
+    <a class="logo" href="index.html">模型イベント運営<span>ツールキット</span></a>
+    <a class="back" href="index.html">← ツール一覧へ</a>
+  </div>
+</header>
+
+<div class="page-title">
+  <div class="in">
+    <p class="stage">企画</p>
     <h1>模型展示会コンセプト設計ツール</h1>
-    <div class="top-rule"></div>
-    <p class="sub">企画意図を構造化し、設計の合致を確かめる。模型展示会の主催者のための叩き台メーカー。</p>
-    <a href="index.html" class="back-link"><i data-lucide="arrow-left"></i>ツール一覧に戻る</a>
-  </header>
+    <p class="about">企画意図を構造化し、設計の合致を確かめる。模型展示会の主催者のための叩き台メーカー。</p>
+  </div>
+</div>
+
+<main class="wrap">
 
   <div class="steps" id="steps">
     <div class="s" data-s="0"><span class="n"><i data-lucide="layers"></i></span>ジャンル</div>
@@ -205,9 +261,10 @@
   </div>
 
   <!-- STEP 0: ジャンル -->
-  <section class="panel" data-step="0">
+  <section class="panel" data-step="0" id="s1">
     <h2>展示ジャンルの方向性</h2>
     <p class="lead">どこまでの作品を受け入れる場にしますか。間口の広さが、この先のすべてに効いてきます。</p>
+    <div class="face">
     <div class="chips" id="genreChips">
       <span class="chip" data-v="all"><i data-lucide="layers"></i>模型オールジャンル</span>
       <span class="chip" data-v="sub"><i data-lucide="shapes"></i>模型以外のジャンルもOK</span>
@@ -219,13 +276,15 @@
       </label>
       <input type="text" id="genreTheme" placeholder="絞り込むテーマを入力">
     </div>
+    </div>
     <div class="nav"><span></span><button class="btn" onclick="next()">次へ<i data-lucide="arrow-right"></i></button></div>
   </section>
 
   <!-- STEP 1: 2軸 -->
-  <section class="panel hidden" data-step="1">
+  <section class="panel hidden" data-step="1" id="s2">
     <h2>イベントの性格</h2>
     <p class="lead">点をドラッグして、目指すイベントの立ち位置を決めてください。</p>
+    <div class="face">
     <div class="map-wrap">
       <div class="map" id="map">
         <div class="axisx"></div><div class="axisy"></div>
@@ -237,34 +296,40 @@
       </div>
       <div class="map-read" id="mapRead"></div>
     </div>
+    </div>
     <div class="nav"><button class="btn ghost" onclick="prev()"><i data-lucide="arrow-left"></i>戻る</button><button class="btn" onclick="next()">次へ<i data-lucide="arrow-right"></i></button></div>
   </section>
 
   <!-- STEP 2: 6軸 -->
-  <section class="panel hidden" data-step="2">
+  <section class="panel hidden" data-step="2" id="s3">
     <h2>何を重視しますか</h2>
     <p class="lead">6つの観点に重み付けをします。相対的な順位で要件の強さが決まるので、メリハリをつけてください。</p>
+    <div class="face">
     <div id="sliders"></div>
-    <div class="nav"><button class="btn ghost" onclick="prev()"><i data-lucide="arrow-left"></i>戻る</button><button class="btn accent" onclick="generate();next()"><i data-lucide="sparkles"></i>結果を見る</button></div>
+    </div>
+    <div class="nav"><button class="btn ghost" onclick="prev()"><i data-lucide="arrow-left"></i>戻る</button><button class="btn" onclick="generate();next()"><i data-lucide="sparkles"></i>結果を見る</button></div>
   </section>
 
   <!-- STEP 3: 結果 -->
-  <section class="panel hidden" data-step="3">
+  <section class="panel hidden" data-step="3" id="s4">
     <h2>設計の叩き台</h2>
     <p class="lead">入力から自動で組み立てた結果です。完成品ではなく、考えるための出発点として使ってください。</p>
+    <div class="face">
     <div id="results"></div>
+    </div>
     <div class="nav"><button class="btn ghost" onclick="prev()"><i data-lucide="arrow-left"></i>戻る</button><button class="btn" onclick="next()">共有・保存へ<i data-lucide="arrow-right"></i></button></div>
   </section>
 
   <!-- STEP 4: 共有 -->
-  <section class="panel hidden" data-step="4">
+  <section class="panel hidden" data-step="4" id="s5">
     <h2>共有・保存</h2>
     <p class="lead">結果をテキストでコピーするか、入力内容を保存して後で読み込めます。</p>
+    <div class="face">
 
     <label class="q">① 結果テキスト（ステークホルダー共有用）</label>
     <textarea id="exportText" readonly></textarea>
     <div class="copy-row">
-      <button class="btn" onclick="copyText('exportText')"><i data-lucide="copy"></i>結果をコピー</button>
+      <button class="btn ghost" onclick="copyText('exportText')"><i data-lucide="copy"></i>結果をコピー</button>
     </div>
 
     <label class="q" style="margin-top:22px">② キャッチコピーを磨く（任意）
@@ -272,7 +337,7 @@
     </label>
     <textarea id="copyPrompt" readonly></textarea>
     <div class="copy-row">
-      <button class="btn" onclick="copyText('copyPrompt')"><i data-lucide="copy"></i>プロンプトをコピー</button>
+      <button class="btn ghost" onclick="copyText('copyPrompt')"><i data-lucide="copy"></i>プロンプトをコピー</button>
     </div>
 
     <label class="q" style="margin-top:22px">③ 入力内容の保存（JSON）
@@ -280,7 +345,7 @@
     </label>
     <textarea id="saveJson" readonly></textarea>
     <div class="copy-row">
-      <button class="btn" onclick="copyText('saveJson')"><i data-lucide="save"></i>保存データをコピー</button>
+      <button class="btn ghost" onclick="copyText('saveJson')"><i data-lucide="save"></i>保存データをコピー</button>
     </div>
 
     <label class="q" style="margin-top:22px">④ 入力内容の読み込み</label>
@@ -288,15 +353,19 @@
     <div class="copy-row">
       <button class="btn ghost" onclick="loadFromJson()"><i data-lucide="upload"></i>読み込む</button>
     </div>
-
+    </div>
     <div class="nav" style="margin-top:18px"><button class="btn ghost" onclick="prev()"><i data-lucide="arrow-left"></i>戻る</button><span></span></div>
   </section>
 
-  <footer>
-    ルールベースで動作・データは端末内のみ・サーバー送信なし
-    <div class="f-copy">© 2026 bideyuki All Rights Reserved.</div>
-  </footer>
-</div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="colors" aria-hidden="true"><i style="background:#0E2841;outline:1px solid #323D4E"></i><i style="background:#323D4E"></i><i style="background:#C8472E"></i><i style="background:#E8B44A"></i><i style="background:#2E8C9E"></i></div>
+    <p>ルールベースで動作・データは端末内のみ・サーバー送信なし</p>
+    <small>© 2026 bideyuki All Rights Reserved.</small>
+  </div>
+</footer>
 
 <div class="toast" id="toast"></div>
 
