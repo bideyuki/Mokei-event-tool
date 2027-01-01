@@ -202,14 +202,14 @@
   #sheet[data-orient="landscape"] .wcard .rows{padding:2.5mm 4mm 2mm;gap:1.2mm}
   #sheet[data-orient="landscape"] .wcard .ev-line + .rows{padding-top:1.5mm}
 
-  /* 文字サイズ：作品名・作者名は大きく（16〜18px）、それ以外は10〜12px */
+  /* 文字サイズ：作品名・作者名は大きく（22px。項目が多いときは縦20px・横16px）、それ以外は10〜12px */
   .wrow .wl{font-size:14px;color:var(--wc-label);font-weight:700;white-space:nowrap;flex:0 0 auto;
     padding-bottom:1px}
   .wrow .wline{flex:1;border-bottom:1px solid var(--wc-line);height:18px}
   .wrow{display:flex;align-items:flex-end;gap:6px;padding:0}
   .wrow.sub .wl,.wrow-half .whalf.sub .wl{font-size:12px}
-  .rows .wrow.main .wl{font-size:18px;line-height:1.3}
-  .rows .wrow.main .wline{height:24px}
+  .rows .wrow.main .wl{font-size:22px;line-height:1.3}
+  .rows .wrow.main .wline{height:29px}
 
   /* スケール・製作期間 併置 */
   .wrow-half{display:flex;gap:8px;padding:0}
@@ -251,8 +251,8 @@
   .rows.d-xs .wrow.sub .wl,.rows.d-xs .whalf.sub .wl,.rows.d-xs .wcomment-row .wl{font-size:10px}
   .rows.d-xs .wperm .wperm-item,.rows.d-xs .wperm .ck{font-size:10px}
   .rows.d-xs .wcomment-row .warea,.rows.d-xs .wcomment-row.wcomment-empty{height:12mm}
-  .rows.d-sm .wrow.main .wl{font-size:17px} .rows.d-sm .wrow.main .wline{height:22px}
-  .rows.d-xs .wrow.main .wl{font-size:16px} .rows.d-xs .wrow.main .wline{height:20px}
+  .rows.d-xs .wrow.main .wl{font-size:20px} .rows.d-xs .wrow.main .wline{height:26px}
+  #sheet[data-orient="landscape"] .rows.d-xs .wrow.main .wl{font-size:16px} #sheet[data-orient="landscape"] .rows.d-xs .wrow.main .wline{height:20px}
 
   /* 可否表示 */
   .wperm{display:flex;gap:1em;justify-content:flex-start;border-top:1px solid var(--wc-line);
