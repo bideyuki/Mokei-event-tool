@@ -252,7 +252,11 @@
   .rows.d-xs .wperm .wperm-item,.rows.d-xs .wperm .ck{font-size:10px}
   .rows.d-xs .wcomment-row .warea,.rows.d-xs .wcomment-row.wcomment-empty{height:12mm}
   .rows.d-xs .wrow.main .wl{font-size:20px} .rows.d-xs .wrow.main .wline{height:26px}
-  #sheet[data-orient="landscape"] .rows.d-xs .wrow.main .wl{font-size:16px} #sheet[data-orient="landscape"] .rows.d-xs .wrow.main .wline{height:20px}
+  #sheet[data-orient="landscape"] .rows.d-xs .wrow.main .wl{font-size:16px}
+  /* 横向きの記入欄は約7.7mm。項目が多くて入らないときだけ、この2行が自動で縮む */
+  #sheet[data-orient="landscape"] .rows.d-xs .wrow.main{flex:0 1 29px;min-height:22px}
+  #sheet[data-orient="landscape"] .rows.d-xs .wrow.main .wline{height:auto;align-self:stretch}
+  #sheet[data-orient="landscape"] .wspacer{margin-top:-1.2mm}
 
   /* 可否表示 */
   .wperm{display:flex;gap:1em;justify-content:flex-start;border-top:1px solid var(--wc-line);
